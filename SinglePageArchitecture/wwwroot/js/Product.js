@@ -1,5 +1,4 @@
-﻿// ========================
-// API LAYER
+﻿// API LAYER
 // ========================
 const api = {
     async request(url, options = {}) {
@@ -81,7 +80,6 @@ const baseUrl = "http://localhost:5157/Product";
 let selectedProductId = null;
 
 
-// ========================
 // GET ALL
 // ========================
 const fetchProducts = async () => {
@@ -95,7 +93,6 @@ const fetchProducts = async () => {
 };
 
 
-// ========================
 // RENDER
 // ========================
 const renderProducts = (products) => {
@@ -113,6 +110,7 @@ const renderProducts = (products) => {
     }
 
     // HEADER ROW
+    // ========================
     productContainer.insertAdjacentHTML("beforeend", `
         <div class="list-group-item bg-light fw-bold">
             <div class="row align-items-center">
@@ -192,7 +190,6 @@ const renderProducts = (products) => {
 };
 
 
-// ========================
 // CREATE
 // ========================
 const createProduct = async () => {
@@ -232,7 +229,6 @@ const createProduct = async () => {
 };
 
 
-// ========================
 // UPDATE
 // ========================
 const updateProduct = async () => {
@@ -268,7 +264,6 @@ const updateProduct = async () => {
 };
 
 
-// ========================
 // DELETE
 // ========================
 const removeProduct = async () => {
@@ -286,7 +281,6 @@ const removeProduct = async () => {
 };
 
 
-// ========================
 // DETAILS
 // ========================
 const showDetail = async (id) => {
@@ -306,7 +300,6 @@ const showDetail = async (id) => {
 };
 
 
-// ========================
 // EVENT DELEGATION
 // ========================
 productContainer.addEventListener("click", async (e) => {
@@ -348,7 +341,6 @@ productContainer.addEventListener("click", async (e) => {
 });
 
 
-// ========================
 // VALIDATION
 // ========================
 const validationProduct = (title, description, unitPrice) => {
@@ -388,7 +380,6 @@ const validationProduct = (title, description, unitPrice) => {
 };
 
 
-// ========================
 // MODAL HELPER
 // ========================
 const hideModal = (id) => {
@@ -398,7 +389,6 @@ const hideModal = (id) => {
 };
 
 
-// ========================
 // INIT
 // ========================
 window.addEventListener("load", fetchProducts);

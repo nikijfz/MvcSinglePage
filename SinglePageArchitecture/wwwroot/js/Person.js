@@ -1,5 +1,4 @@
-﻿// ========================
-// API LAYER
+﻿// API LAYER
 // ========================
 const api = {
     async request(url, options = {}) {
@@ -52,7 +51,6 @@ const api = {
 };
 
 
-// ========================
 // ELEMENTS
 // ========================
 const firstNameInput = document.querySelector("#firstNameInput");
@@ -78,7 +76,6 @@ const baseUrl = "http://localhost:5157/Person";
 let selectedPersonId = null;
 
 
-// ========================
 // GET ALL
 // ========================
 const fetchPersons = async () => {
@@ -92,7 +89,6 @@ const fetchPersons = async () => {
 };
 
 
-// ========================
 // RENDER
 // ========================
 const renderPersons = (persons) => {
@@ -109,8 +105,8 @@ const renderPersons = (persons) => {
         return;
     }
 
-    // ========================
-    // HEADER (مثل جدول واقعی)
+
+    // HEADER 
     // ========================
     personContainer.insertAdjacentHTML("beforeend", `
         <div class="list-group-item bg-light fw-bold">
@@ -124,7 +120,7 @@ const renderPersons = (persons) => {
         </div>
     `);
 
-    // ========================
+
     // ROWS
     // ========================
     persons.forEach(person => {
@@ -180,7 +176,6 @@ const renderPersons = (persons) => {
 };
 
 
-// ========================
 // CREATE
 // ========================
 const createPerson = async () => {
@@ -216,7 +211,6 @@ const createPerson = async () => {
 };
 
 
-// ========================
 // UPDATE
 // ========================
 const updatePerson = async () => {
@@ -250,7 +244,6 @@ const updatePerson = async () => {
 };
 
 
-// ========================
 // DELETE
 // ========================
 const removePerson = async () => {
@@ -268,7 +261,6 @@ const removePerson = async () => {
 };
 
 
-// ========================
 // DETAILS
 // ========================
 const showDetail = async (id) => {
@@ -287,7 +279,6 @@ const showDetail = async (id) => {
 };
 
 
-// ========================
 // EVENT DELEGATION
 // ========================
 personContainer.addEventListener("click", async (e) => {
@@ -330,7 +321,6 @@ personContainer.addEventListener("click", async (e) => {
 });
 
 
-// ========================
 // VALIDATION
 // ========================
 const validationInput = (firstName, lastName) => {
@@ -364,7 +354,6 @@ const validationInput = (firstName, lastName) => {
 };
 
 
-// ========================
 // MODAL HELPER
 // ========================
 const hideModal = (id) => {
@@ -374,7 +363,6 @@ const hideModal = (id) => {
 };
 
 
-// ========================
 // INIT EVENTS
 // ========================
 window.addEventListener("load", fetchPersons);
