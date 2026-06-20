@@ -143,7 +143,6 @@
         {
             try
             {
-                // جستجو بر اساس کلید ترکیبی
                 var responseValue = await _context.Set<OrderDetail>()
                     .FindAsync(orderDetail.OrderHeaderId, orderDetail.ProductId);
 

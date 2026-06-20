@@ -39,14 +39,6 @@
                        orderHeader
                     );
             }
-            catch (DbUpdateException ex) // 👈 این بخش را اضافه کنید
-            {
-                // خطای اصلی دیتابیس را در پنجره Output چاپ کن
-                var innerEx = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-                System.Diagnostics.Debug.WriteLine("--- DB ERROR DETAIL: " + innerEx);
-
-                return new Response<OrderHeader>(false, HttpStatusCode.InternalServerError, innerEx, null);
-            }
             catch (Exception)
             {
                 return new Response<OrderHeader>

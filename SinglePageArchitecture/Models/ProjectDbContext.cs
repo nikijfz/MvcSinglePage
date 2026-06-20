@@ -6,20 +6,23 @@ namespace SinglePageArchitecture.Models
 {
     public class ProjectDbContext : DbContext
     {
-        // استفاده از <ProjectDbContext> برای رعایت استانداردهای Dependency Injection توصیه می‌شود
         public ProjectDbContext(DbContextOptions<ProjectDbContext> options) : base(options)
         {
         }
 
+        #region [- OnModelCreating() -]
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // ۱. ابتدا تمام کانفیگ‌های دست‌نویس (Fluent API) اعمال می‌شوند
+            #region [- ApplyConfigurationsFromAssembly() -]
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            #endregion
 
-            // ۲. سپس هر انتیتی که اینترفیس IDbSetEntity دارد اما براش فایل کانفیگ ننوشتیم، خودکار ثبت می‌شود
-            modelBuilder.RegisterAllEntities<IDbSetEntity>(typeof(IDbSetEntity).Assembly);
+            #region [- RegisterAllEntities() -]
+            modelBuilder.RegisterAllEntities<IDbSetEntity>(typeof(IDbSetEntity).Assembly); 
+            #endregion
 
             base.OnModelCreating(modelBuilder);
         }
+        #endregion
     }
 }

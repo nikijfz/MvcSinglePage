@@ -8,5 +8,4 @@ namespace SinglePageArchitecture.Models.DomainModels.OrderAggregates
         public Guid SellerId { get; set; }
         public Guid BuyerId { get; set; }
     }
-
 }
