@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SinglePageArchitecture.Models.Frameworks;
+﻿using SinglePageArchitecture.Models.Frameworks;
+using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
 namespace SinglePageArchitecture.Models

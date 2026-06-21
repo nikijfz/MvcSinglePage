@@ -1,10 +1,10 @@
-﻿using SinglePageArchitecture.ApplicationServices.Dtos.PersonDtos;
+﻿using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
 using SinglePageArchitecture.ApplicationServices.Services.Contracts;
-using SinglePageArchitecture.Frameworks.ResponseFrameworks;
-using SinglePageArchitecture.Frameworks;
-using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
 using SinglePageArchitecture.Models.DomainModels.PersonAggregates;
+using SinglePageArchitecture.ApplicationServices.Dtos.PersonDtos;
+using SinglePageArchitecture.Frameworks.ResponseFrameworks;
 using SinglePageArchitecture.Models.Services.Contracts;
+using SinglePageArchitecture.Frameworks;
 using System.Net;
 
 namespace SinglePageArchitecture.ApplicationServices.Services

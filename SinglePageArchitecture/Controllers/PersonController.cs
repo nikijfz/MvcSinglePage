@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using SinglePageArchitecture.ApplicationServices.Services.Contracts;
 using SinglePageArchitecture.ApplicationServices.Dtos.PersonDtos;
-using SinglePageArchitecture.ApplicationServices.Services.Contracts;
+using Microsoft.AspNetCore.Mvc;
 
 namespace SinglePageArchitecture.Controllers
 {

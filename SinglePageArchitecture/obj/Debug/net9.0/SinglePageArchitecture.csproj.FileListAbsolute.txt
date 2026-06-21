@@ -1325,7 +1325,6 @@ C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\Sin
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\scopedcss\projectbundle\SinglePageArchitecture.bundle.scp.css
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\ik6txnm0pu-b9sayid5wm.gz
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\ajvpkps94l-61n19gt1b8.gz
-C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\1o3uucyma7-g77l8w8zae.gz
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\yy5lpdhx43-yqyj3i4t13.gz
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\b8uxvz5jcl-i3zblooflh.gz
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\x3e4lidw21-xtxxf3hu2r.gz
@@ -1401,3 +1400,4 @@ C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\Sin
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\SinglePageArchitecture.pdb
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\SinglePageArchitecture.genruntimeconfig.cache
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\ref\SinglePageArchitecture.dll
+C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\obj\Debug\net9.0\compressed\1o3uucyma7-qgr28irm7v.gz

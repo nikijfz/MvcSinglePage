@@ -66,7 +66,6 @@ wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\css\site.css
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\favicon.ico
-C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\js\Order.js
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\js\Person.js
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\js\Product.js
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\js\site.js
@@ -129,3 +128,4 @@ C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\Sin
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\lib\jquery\LICENSE.txt
+C:\Users\foruz\OneDrive\Desktop\Nika\Tamrin0304\GitHub\SPA\V03\MvcSinglePage\SinglePageArchitecture\wwwroot\js\Order.js

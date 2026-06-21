@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SinglePageArchitecture.Frameworks;
-using SinglePageArchitecture.Frameworks.ResponseFrameworks;
-using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
+﻿using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
 using SinglePageArchitecture.Models.DomainModels.ProductAggregates;
+using SinglePageArchitecture.Frameworks.ResponseFrameworks;
 using SinglePageArchitecture.Models.Services.Contracts;
+using SinglePageArchitecture.Frameworks;
+using Microsoft.EntityFrameworkCore;
 using System.Net;
 
 namespace SinglePageArchitecture.Models.Services.Repositories

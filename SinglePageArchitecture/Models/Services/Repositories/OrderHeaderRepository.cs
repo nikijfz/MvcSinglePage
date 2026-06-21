@@ -1,16 +1,13 @@
-﻿namespace SinglePageArchitecture.Models.Services.Repositories
-{
-    using Microsoft.EntityFrameworkCore;
-    using SinglePageArchitecture.Frameworks;
-    using SinglePageArchitecture.Frameworks.ResponseFrameworks;
-    using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
-    using SinglePageArchitecture.Models.DomainModels.OrderAggregates;
-    using SinglePageArchitecture.Models.Services.Contracts;
-    using System;
-    using System.Collections.Generic;
-    using System.Net;
-    using System.Threading.Tasks;
+﻿using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
+using SinglePageArchitecture.Models.DomainModels.OrderAggregates;
+using SinglePageArchitecture.Frameworks.ResponseFrameworks;
+using SinglePageArchitecture.Models.Services.Contracts;
+using SinglePageArchitecture.Frameworks;
+using Microsoft.EntityFrameworkCore;
+using System.Net;
 
+namespace SinglePageArchitecture.Models.Services.Repositories
+{
     public class OrderHeaderRepository : IOrderHeaderRepository
     {
         #region [- Private Fields() -]
@@ -35,36 +32,6 @@
                     (
                        true,
                        HttpStatusCode.Created,
-                       ResponseMessages.SuccessfullOperation,
-                       orderHeader
-                    );
-            }
-            catch (Exception)
-            {
-                return new Response<OrderHeader>
-                    (
-                       false,
-                       HttpStatusCode.InternalServerError,
-                       ResponseMessages.Error,
-                       null
-                    );
-            }
-        }
-        #endregion
-
-        #region [- Update() -]
-        public async Task<IResponse<OrderHeader>> UpdateAsync(OrderHeader orderHeader)
-        {
-            try
-            {
-                var existingOrderHeader = await _context.Set<OrderHeader>().FindAsync(orderHeader.Id);
-
-                _context.Entry(existingOrderHeader!).CurrentValues.SetValues(orderHeader);
-                await _context.SaveChangesAsync();
-                return new Response<OrderHeader>
-                    (
-                       true,
-                       HttpStatusCode.OK,
                        ResponseMessages.SuccessfullOperation,
                        orderHeader
                     );
@@ -178,7 +145,7 @@
             try
             {
                 var orderHeaders = await _context.Set<OrderHeader>()
-                    .Include("OrderDetails")      
+                    .Include("OrderDetails")
                     .AsNoTracking()
                     .ToListAsync();
 

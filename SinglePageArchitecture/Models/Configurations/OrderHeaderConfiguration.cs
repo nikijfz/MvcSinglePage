@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using SinglePageArchitecture.Models.DomainModels.PersonAggregates;
 using SinglePageArchitecture.Models.DomainModels.OrderAggregates;
-using SinglePageArchitecture.Models.DomainModels.PersonAggregates;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore;
 
 namespace SinglePageArchitecture.Models.Configurations
 {

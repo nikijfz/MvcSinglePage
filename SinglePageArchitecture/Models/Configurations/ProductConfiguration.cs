@@ -1,6 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using SinglePageArchitecture.Models.DomainModels.ProductAggregates;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SinglePageArchitecture.Models.DomainModels.ProductAggregates;
+using Microsoft.EntityFrameworkCore;
 
 namespace SinglePageArchitecture.Models.Configurations
 {
