@@ -22,7 +22,7 @@ const api = {
         catch (error) {
             console.error("API Error:", error);
             throw error;
-        }
+        }   
     },
 
     get(url) {

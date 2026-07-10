@@ -320,6 +320,7 @@ const renderInvoiceSummary = () => {
     elements.grandTotal.textContent = grandTotal.toFixed(2);
 };
 
+
 const updateWizardUI = () => {
     const { currentStep } = state;
 
@@ -329,15 +330,15 @@ const updateWizardUI = () => {
 
     elements.prevStepBtn.disabled = (currentStep === 1);
     elements.nextStepBtn.textContent = (currentStep === 3) ? "Confirm & Save Order" : "Next Step";
-    elements.nextStepBtn.className = (currentStep === 3) ? "btn btn-success btn-sm" : "btn btn-primary btn-sm";
 
     if (currentStep === 1) {
-        elements.wizardTitle.textContent = "Step 1: Buyer Information";
-        elements.step1.classList.remove("d-none");
-    } else if (currentStep === 2) {
-        elements.wizardTitle.textContent = "Step 2: Choose Products";
+        elements.wizardTitle.textContent = "Step 1: Choose Products";
         elements.step2.classList.remove("d-none");
         loadCatalogProducts();
+    } else if (currentStep === 2) {
+        elements.wizardTitle.textContent = "Step 2: Buyer Information";
+        elements.step1.classList.remove("d-none");
+        loadBuyers();
     } else if (currentStep === 3) {
         elements.wizardTitle.textContent = "Step 3: Invoice Preview";
         elements.step3.classList.remove("d-none");
@@ -346,8 +347,26 @@ const updateWizardUI = () => {
 };
 
 
-// CREATE BUYER
-// ============================================
+const loadBuyers = async () => {
+    const buyerSelect = document.getElementById("buyerSelect");
+    try {
+        const persons = await personService.getAll();
+        const data = Array.isArray(persons) ? persons : (persons.value || []);
+
+        buyerSelect.innerHTML = '<option value="">Select a buyer...</option>';
+        data.forEach(p => {
+            const id = p.id || p.Id;
+            const name = `${p.firstName || p.FirstName || ''} ${p.lastName || p.LastName || ''}`.trim();
+            buyerSelect.insertAdjacentHTML("beforeend", `<option value="${id}">${name}</option>`);
+        });
+    } catch (err) {
+        buyerSelect.innerHTML = '<option value="">Error loading buyers</option>';
+    }
+};
+
+
+// // CREATE BUYER
+// // ============================================
 const personService = {
     async getAll() {
         return await api.get(`${personBaseUrl}/GetAll`);
@@ -720,60 +739,34 @@ const resetWizard = () => {
 // ============================================
 elements.nextStepBtn.addEventListener("click", async () => {
     if (state.currentStep === 1) {
-        const firstName = elements.buyerFirstName.value.trim();
-        const lastName = elements.buyerLastName.value.trim();
-
-        const validation = validators.name(firstName, lastName);
-        if (!validation.isValid) {
-            alert(validation.message);
-            return;
-        }
-
-        try {
-            const personData = {
-                FirstName: firstName,
-                LastName: lastName
-            };
-
-            const res = await personService.create(personData);
-
-            if (res?.firstName || res?.FirstName) {
-                const person = await personService.findByNameWithRetry(firstName, lastName);
-
-                if (person) {
-                    state.registeredBuyerId = person.id || person.Id;
-                    state.registeredBuyerName = `${firstName} ${lastName}`;
-                    state.currentStep = 2;
-                    updateWizardUI();
-                } else {
-                    alert("Person was saved but ID not found in database. Please try again.");
-                }
-            } else {
-                alert("Person registration failed. Server response: " + JSON.stringify(res));
-            }
-        } catch (err) {
-            console.error("Error during registration:", err);
-            alert("Registration failed: " + (err.message || "Network error"));
-        }
-    }
-    else if (state.currentStep === 2) {
         const validation = validators.basket(state.basketItems);
         if (!validation.isValid) {
             alert(validation.message);
             return;
         }
+        state.currentStep = 2;
+        updateWizardUI();
+    }
+    else if (state.currentStep === 2) {
+        const buyerSelect = document.getElementById("buyerSelect");
+        if (!buyerSelect || !buyerSelect.value) {
+            alert("Please select a buyer.");
+            return;
+        }
+        state.registeredBuyerId = buyerSelect.value;
+        state.registeredBuyerName = buyerSelect.options[buyerSelect.selectedIndex].text;
+
         state.currentStep = 3;
         updateWizardUI();
     }
     else if (state.currentStep === 3) {
         if (!state.registeredBuyerId) {
-            alert("Buyer information is missing. Please restart.");
+            alert("Buyer information is missing.");
             return;
         }
 
         try {
             const sellerId = await sellerService.getSellerId();
-
             const orderPayload = {
                 SellerId: sellerId,
                 BuyerId: state.registeredBuyerId,
@@ -785,18 +778,17 @@ elements.nextStepBtn.addEventListener("click", async () => {
             };
 
             const res = await orderService.create(orderPayload);
-
-            if (res?.isSuccessful || res?.IsSuccessful || res?.statusCode === 200 || res?.StatusCode === 200) {
+            if (res?.isSuccessful || res?.IsSuccessful || res?.statusCode === 200) {
                 alert("Invoice saved successfully!");
                 modalHelper.hide('wizardOrderModal');
                 resetWizard();
                 await loadSavedOrders();
             } else {
-                alert("Backend Service Error: " + (res?.message || "Check VS Console."));
+                alert("Backend Error: " + (res?.message || "Check Console"));
             }
         } catch (err) {
             console.error("Submit Order Error:", err);
-            alert("Server Error 500 or Network Crash. Check browser console (F12).");
+            alert("Server Error. Check console.");
         }
     }
 });
@@ -807,6 +799,7 @@ elements.prevStepBtn.addEventListener("click", () => {
         updateWizardUI();
     }
 });
+
 
 if (elements.startWizardBtn) {
     elements.startWizardBtn.addEventListener("click", resetWizard);

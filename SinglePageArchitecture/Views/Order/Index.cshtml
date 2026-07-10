@@ -22,19 +22,11 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-
                 <div id="step1Container">
-                    <p class="text-muted small">Please enter your details to start the billing process.</p>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold">First Name</label>
-                            <input type="text" class="form-control" id="buyerFirstName">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold">Last Name</label>
-                            <input type="text" class="form-control" id="buyerLastName">
-                        </div>
-                    </div>
+                    <label>Select Buyer:</label>
+                    <select id="buyerSelect" class="form-select">
+                        <option value="">Loading buyers...</option>
+                    </select>
                 </div>
 
                 <div id="step2Container" class="d-none">
