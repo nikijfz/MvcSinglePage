@@ -1,5 +1,4 @@
-﻿using Azure;
-using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
+﻿using SinglePageArchitecture.Frameworks.ResponseFrameworks.Contracts;
 
 namespace SinglePageArchitecture.Models.Services.Contracts
 {

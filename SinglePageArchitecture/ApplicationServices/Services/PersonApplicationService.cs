@@ -11,7 +11,7 @@ namespace SinglePageArchitecture.ApplicationServices.Services
 {
     public class PersonApplicationService : IPersonApplicationService
     {
-        #region [- Private Fields() -]
+        #region [- Private Fields -]
         private readonly IPersonRepository _personRepository;
         #endregion
 
@@ -25,7 +25,7 @@ namespace SinglePageArchitecture.ApplicationServices.Services
         #region [- PostAsync() -]
         public async Task<IResponse<PostPersonDto>> PostAsync(PostPersonDto postPersonDto)
         {
-            if (postPersonDto is null)
+            if (postPersonDto == null)
             {
                 return new Response<PostPersonDto>
                     (
@@ -35,29 +35,37 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var person = new Person()
+            else
             {
-                FirstName = postPersonDto.FirstName,
-                LastName = postPersonDto.LastName
-            };
-            var response = await _personRepository.Insert(person);
-            if (!response.IsSuccessful)
-            {
-                return new Response<PostPersonDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var person = new Person()
+                {
+                    GuidKey = postPersonDto.GuidKey,
+                    FirstName = postPersonDto.FirstName,
+                    LastName = postPersonDto.LastName
+                };
+                var response = await _personRepository.Insert(person);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<PostPersonDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<PostPersonDto>
+               (
+                  true,
+                  HttpStatusCode.Created,
+                  ResponseMessages.SuccessfullOperation,
+                  postPersonDto
+               );
+                }
             }
-            return new Response<PostPersonDto>
-                (
-                   true,
-                   HttpStatusCode.Created,
-                   ResponseMessages.SuccessfullOperation,
-                   postPersonDto
-                );
         }
         #endregion
 
@@ -74,76 +82,90 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var person = new Person()
+            else
             {
-                Id = putPersonDto.Id,
-                FirstName = putPersonDto.FirstName,
-                LastName = putPersonDto.LastName
-            };
-            var response = await _personRepository.UpdateAsync(person);
-            if (!response.IsSuccessful)
-            {
-                return new Response<PutPersonDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var person = new Person()
+                {
+                    Id = putPersonDto.Id,
+                    FirstName = putPersonDto.FirstName,
+                    LastName = putPersonDto.LastName
+                };
+                var response = await _personRepository.UpdateAsync(person);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<PutPersonDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<PutPersonDto>
+                  (
+                     true,
+                     HttpStatusCode.OK,
+                     ResponseMessages.SuccessfullOperation,
+                     putPersonDto
+                  );
+                }
             }
-            return new Response<PutPersonDto>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   putPersonDto
-                );
         }
         #endregion
 
         #region [- DeleteAsync() -]
         public async Task<IResponse<DeletePersonDto>> DeleteAsync(DeletePersonDto deletePersonDto)
         {
-            if (deletePersonDto is null)
+            if (deletePersonDto is null || deletePersonDto.Id == Guid.Empty)
             {
                 return new Response<DeletePersonDto>
                     (
                        false,
                        HttpStatusCode.BadRequest,
-                       ResponseMessages.NullInput,
+                       ResponseMessages.Error,
                        null
                     );
             }
-            var person = new Person()
+            else
             {
-                Id = deletePersonDto.Id
-            };
-            var response = await _personRepository.DeleteAsync(person);
-            if (!response.IsSuccessful)
-            {
-                return new Response<DeletePersonDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var person = new Person()
+                {
+                    Id = deletePersonDto.Id
+                };
+                var response = await _personRepository.DeleteAsync(person);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<DeletePersonDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<DeletePersonDto>
+               (
+                  true,
+                  HttpStatusCode.OK,
+                  ResponseMessages.SuccessfullOperation,
+                  deletePersonDto
+               );
+                }
             }
-            return new Response<DeletePersonDto>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   deletePersonDto
-                );
         }
         #endregion
 
         #region [- GetAllAsync() -]
         public async Task<IResponse<List<GetAllPersonDto>>> GetAllAsync()
         {
-            var person = await _personRepository.SelectAll();
-            if (!person.IsSuccessful || person.Value == null)
+            var persons = await _personRepository.SelectAll();
+            if (!persons.IsSuccessful || persons.Value == null)
             {
                 return new Response<List<GetAllPersonDto>>
                     (
@@ -153,19 +175,23 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var result = person.Value.Select(person => new GetAllPersonDto()
+            else
             {
-                Id = person.Id,
-                FirstName = person.FirstName,
-                LastName = person.LastName
-            }).ToList();
-            return new Response<List<GetAllPersonDto>>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   result
-                );
+                var result = persons.Value.Select(person => new GetAllPersonDto()
+                {
+                    Id = person.Id,
+                    FirstName = person.FirstName,
+                    LastName = person.LastName
+                }).ToList();
+
+                return new Response<List<GetAllPersonDto>>
+                    (
+                       true,
+                       HttpStatusCode.OK,
+                       ResponseMessages.SuccessfullOperation,
+                       result
+                    );
+            }
         }
         #endregion
 

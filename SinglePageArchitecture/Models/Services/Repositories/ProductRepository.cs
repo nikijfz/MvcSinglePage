@@ -10,7 +10,7 @@ namespace SinglePageArchitecture.Models.Services.Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        #region [- Private Fields() -]
+        #region [- Private Fields -]
         private readonly ProjectDbContext _context;
         #endregion
 
@@ -26,8 +26,9 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                _context.Set<Product>().Add(product);
+                await _context.AddAsync(product);
                 await _context.SaveChangesAsync();
+
                 return new Response<Product>
                     (
                        true,
@@ -57,6 +58,7 @@ namespace SinglePageArchitecture.Models.Services.Repositories
                 var existingProduct = await _context.Set<Product>().FindAsync(product.Id);
                 _context.Entry(existingProduct!).CurrentValues.SetValues(product);
                 await _context.SaveChangesAsync();
+
                 return new Response<Product>
                     (
                        true,
@@ -83,14 +85,17 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                _context.Entry(product).State = EntityState.Deleted;
+                var existingProduct = await _context.Set<Product>().SingleOrDefaultAsync(c => c.Id == product.Id);
+                existingProduct.IsDeleted = true;
+                _context.Update(existingProduct);
                 await _context.SaveChangesAsync();
+
                 return new Response<Product>
                     (
                        true,
                        HttpStatusCode.OK,
                        ResponseMessages.SuccessfullOperation,
-                       product
+                       existingProduct
                     );
             }
             catch (Exception)
@@ -111,13 +116,14 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                var product = await _context.Set<Product>().AsNoTracking().ToListAsync();
+                var products = await _context.Set<Product>().AsNoTracking().ToListAsync();
+
                 return new Response<IEnumerable<Product>>
                     (
                        true,
                        HttpStatusCode.OK,
                        ResponseMessages.SuccessfullOperation,
-                       product
+                       products
                     );
             }
             catch (Exception)
@@ -138,21 +144,14 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                var responseValue = await _context.Set<Product>().FindAsync(product.Id);
-                return responseValue is null ?
-                    new Response<Product>
-                    (
-                        false,
-                        HttpStatusCode.UnprocessableContent,
-                        ResponseMessages.NullInput,
-                        null
-                    ) :
-                    new Response<Product>
+                var existingProduct = await _context.Set<Product>().SingleOrDefaultAsync(p => p.Id == product.Id);
+
+                return new Response<Product>
                     (
                         true,
                         HttpStatusCode.OK,
                         ResponseMessages.SuccessfullOperation,
-                        responseValue
+                        existingProduct
                     );
             }
             catch (Exception)

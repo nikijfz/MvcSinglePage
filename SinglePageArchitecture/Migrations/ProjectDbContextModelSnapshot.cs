@@ -22,48 +22,6 @@ namespace SinglePageArchitecture.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.OrderAggregates.OrderDetail", b =>
-                {
-                    b.Property<Guid>("OrderHeaderId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ProductId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<decimal>("Amount")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("UnitPrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("OrderHeaderId", "ProductId");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("OrderDetail", "AppOrder");
-                });
-
-            modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.OrderAggregates.OrderHeader", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("BuyerId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("SellerId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BuyerId");
-
-                    b.HasIndex("SellerId");
-
-                    b.ToTable("OrderHeader", "Orders");
-                });
-
             modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.PersonAggregates.Person", b =>
                 {
                     b.Property<Guid>("Id")
@@ -72,17 +30,23 @@ namespace SinglePageArchitecture.Migrations
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("GuidKey")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Persons", "Person");
+                    b.ToTable("Persons", "Basic");
                 });
 
             modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.ProductAggregates.Product", b =>
@@ -91,10 +55,16 @@ namespace SinglePageArchitecture.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("GuidKey")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("RecordDescription")
                         .IsRequired()
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -102,42 +72,11 @@ namespace SinglePageArchitecture.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<decimal>("UnitPrice")
-                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Products", "Product");
-                });
-
-            modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.OrderAggregates.OrderDetail", b =>
-                {
-                    b.HasOne("SinglePageArchitecture.Models.DomainModels.OrderAggregates.OrderHeader", null)
-                        .WithMany()
-                        .HasForeignKey("OrderHeaderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("SinglePageArchitecture.Models.DomainModels.ProductAggregates.Product", null)
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("SinglePageArchitecture.Models.DomainModels.OrderAggregates.OrderHeader", b =>
-                {
-                    b.HasOne("SinglePageArchitecture.Models.DomainModels.PersonAggregates.Person", null)
-                        .WithMany()
-                        .HasForeignKey("BuyerId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
-                    b.HasOne("SinglePageArchitecture.Models.DomainModels.PersonAggregates.Person", null)
-                        .WithMany()
-                        .HasForeignKey("SellerId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                    b.ToTable("Products", "Basic");
                 });
 #pragma warning restore 612, 618
         }

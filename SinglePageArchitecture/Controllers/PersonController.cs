@@ -6,7 +6,7 @@ namespace SinglePageArchitecture.Controllers
 {
     public class PersonController : Controller
     {
-        #region [- Private Fields() -]
+        #region [- Private Fields -]
         private readonly IPersonApplicationService _personApplicationService;
         #endregion
 
@@ -32,7 +32,9 @@ namespace SinglePageArchitecture.Controllers
             {
                 return BadRequest(ModelState);
             }
+
             var result = await _personApplicationService.PostAsync(postPersonDto);
+
             if (!result.IsSuccessful)
             {
                 return BadRequest(result.Message);
@@ -49,7 +51,9 @@ namespace SinglePageArchitecture.Controllers
             {
                 return BadRequest(ModelState);
             }
+
             var result = await _personApplicationService.PutAsync(putPersonDto);
+
             if (!result.IsSuccessful)
             {
                 return BadRequest(result.Message);
@@ -63,6 +67,7 @@ namespace SinglePageArchitecture.Controllers
         public async Task<IActionResult> DeletePerson(DeletePersonDto deletePersonDto)
         {
             var result = await _personApplicationService.DeleteAsync(deletePersonDto);
+
             if (!result.IsSuccessful)
             {
                 return NotFound();
@@ -76,6 +81,7 @@ namespace SinglePageArchitecture.Controllers
         public async Task<IActionResult> GetAll()
         {
             var response = await _personApplicationService.GetAllAsync();
+
             return Ok(response.Value);
         }
         #endregion

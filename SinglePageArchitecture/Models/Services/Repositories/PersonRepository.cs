@@ -26,8 +26,9 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                _context.Set<Person>().Add(person);
+                await _context.AddAsync(person);
                 await _context.SaveChangesAsync();
+
                 return new Response<Person>
                     (
                        true,
@@ -58,6 +59,7 @@ namespace SinglePageArchitecture.Models.Services.Repositories
 
                 _context.Entry(existingPerson!).CurrentValues.SetValues(person);
                 await _context.SaveChangesAsync();
+
                 return new Response<Person>
                     (
                        true,
@@ -84,14 +86,17 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                _context.Entry(person).State = EntityState.Deleted;
+                var existingPerson = await _context.Set<Person>().SingleOrDefaultAsync(c => c.Id == person.Id);
+                existingPerson.IsDeleted = true;
+                _context.Update(existingPerson);
                 await _context.SaveChangesAsync();
+
                 return new Response<Person>
                     (
                        true,
                        HttpStatusCode.OK,
                        ResponseMessages.SuccessfullOperation,
-                       person
+                       existingPerson
                     );
             }
             catch (Exception)
@@ -105,7 +110,6 @@ namespace SinglePageArchitecture.Models.Services.Repositories
                     );
             }
         }
-
         #endregion
 
         #region [- SelectAll() -]
@@ -113,13 +117,14 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                var person = await _context.Set<Person>().AsNoTracking().ToListAsync();
+                var persons = await _context.Set<Person>().AsNoTracking().ToListAsync();
+
                 return new Response<IEnumerable<Person>>
                     (
                        true,
                        HttpStatusCode.OK,
                        ResponseMessages.SuccessfullOperation,
-                       person
+                       persons
                     );
             }
             catch (Exception)
@@ -140,21 +145,14 @@ namespace SinglePageArchitecture.Models.Services.Repositories
         {
             try
             {
-                var responseValue = await _context.Set<Person>().FindAsync(person.Id);
-                return responseValue is null ?
-                    new Response<Person>
-                    (
-                        false,
-                        HttpStatusCode.UnprocessableContent,
-                        ResponseMessages.NullInput,
-                        null
-                    ) :
-                    new Response<Person>
+                var existingPerson = await _context.Set<Person>().SingleOrDefaultAsync(p => p.Id == person.Id);
+
+                return new Response<Person>
                     (
                         true,
                         HttpStatusCode.OK,
                         ResponseMessages.SuccessfullOperation,
-                        responseValue
+                        existingPerson
                     );
             }
             catch (Exception)

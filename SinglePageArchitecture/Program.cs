@@ -19,10 +19,6 @@ builder.Services.AddScoped<IPersonApplicationService, PersonApplicationService>(
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductApplicationService, ProductApplicationService>();
 
-builder.Services.AddScoped<IOrderHeaderRepository, OrderHeaderRepository>();
-builder.Services.AddScoped<IOrderDetailRepository, OrderDetailRepository>();
-builder.Services.AddScoped<IOrderApplicationService, OrderApplicationService>();
-
 
 var app = builder.Build();
 

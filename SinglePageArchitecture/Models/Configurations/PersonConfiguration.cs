@@ -8,17 +8,15 @@ namespace SinglePageArchitecture.Models.Configurations
     {
         public void Configure(EntityTypeBuilder<Person> builder)
         {
-            builder.ToTable("Persons", "Person");
+            builder.ToTable("Persons", "Basic");
 
-            builder.HasKey(p => p.Id);
+            builder.HasKey(c => c.Id);
+            builder.Property(c => c.GuidKey).IsRequired();
+            builder.Property(c => c.FirstName).IsRequired().HasMaxLength(100);
+            builder.Property(c => c.LastName).IsRequired().HasMaxLength(100);
 
-            builder.Property(p => p.FirstName)
-                   .IsRequired()
-                   .HasMaxLength(50);
-
-            builder.Property(p => p.LastName)
-                   .IsRequired()
-                   .HasMaxLength(50);
+            builder.Property(x => x.IsDeleted).HasDefaultValue(false);
+            builder.HasQueryFilter(x => !x.IsDeleted);
         }
     }
 }

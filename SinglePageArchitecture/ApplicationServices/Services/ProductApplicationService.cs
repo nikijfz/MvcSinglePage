@@ -35,30 +35,38 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var product = new Product()
+            else
             {
-                Title = postProductDto.Title,
-                RecordDescription = postProductDto.RecordDescription,
-                UnitPrice = postProductDto.UnitPrice
-            };
-            var response = await _productRepository.Insert(product);
-            if (!response.IsSuccessful)
-            {
-                return new Response<PostProductDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var product = new Product()
+                {
+                    GuidKey = postProductDto.GuidKey,
+                    Title = postProductDto.Title,
+                    RecordDescription = postProductDto.RecordDescription,
+                    UnitPrice = postProductDto.UnitPrice
+                };
+                var response = await _productRepository.Insert(product);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<PostProductDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<PostProductDto>
+                   (
+                      true,
+                      HttpStatusCode.Created,
+                      ResponseMessages.SuccessfullOperation,
+                      postProductDto
+                   );
+                }
             }
-            return new Response<PostProductDto>
-                (
-                   true,
-                   HttpStatusCode.Created,
-                   ResponseMessages.SuccessfullOperation,
-                   postProductDto
-                );
         }
         #endregion
 
@@ -75,31 +83,38 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var product = new Product()
+            else
             {
-                Id = putProductDto.Id,
-                Title = putProductDto.Title,
-                RecordDescription = putProductDto.RecordDescription,
-                UnitPrice = putProductDto.UnitPrice
-            };
-            var response = await _productRepository.UpdateAsync(product);
-            if (!response.IsSuccessful)
-            {
-                return new Response<PutProductDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var product = new Product()
+                {
+                    Id = putProductDto.Id,
+                    Title = putProductDto.Title,
+                    RecordDescription = putProductDto.RecordDescription,
+                    UnitPrice = putProductDto.UnitPrice
+                };
+                var response = await _productRepository.UpdateAsync(product);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<PutProductDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<PutProductDto>
+                   (
+                      true,
+                      HttpStatusCode.OK,
+                      ResponseMessages.SuccessfullOperation,
+                      putProductDto
+                   );
+                }
             }
-            return new Response<PutProductDto>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   putProductDto
-                );
         }
         #endregion
 
@@ -116,28 +131,35 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-            var product = new Product()
+            else
             {
-                Id = deleteProductDto.Id
-            };
-            var response = await _productRepository.DeleteAsync(product);
-            if (!response.IsSuccessful)
-            {
-                return new Response<DeleteProductDto>
-                    (
-                       false,
-                       HttpStatusCode.NotFound,
-                       ResponseMessages.NullInput,
-                       null
-                    );
+                var product = new Product()
+                {
+                    Id = deleteProductDto.Id
+                };
+                var response = await _productRepository.DeleteAsync(product);
+
+                if (!response.IsSuccessful)
+                {
+                    return new Response<DeleteProductDto>
+                        (
+                           false,
+                           HttpStatusCode.NotFound,
+                           ResponseMessages.NullInput,
+                           null
+                        );
+                }
+                else
+                {
+                    return new Response<DeleteProductDto>
+                 (
+                    true,
+                    HttpStatusCode.OK,
+                    ResponseMessages.SuccessfullOperation,
+                    deleteProductDto
+                 );
+                }
             }
-            return new Response<DeleteProductDto>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   deleteProductDto
-                );
         }
         #endregion
 
@@ -145,6 +167,7 @@ namespace SinglePageArchitecture.ApplicationServices.Services
         public async Task<IResponse<List<GetAllProductDto>>> GetAllAsync()
         {
             var product = await _productRepository.SelectAll();
+
             if (!product.IsSuccessful || product.Value == null)
             {
                 return new Response<List<GetAllProductDto>>
@@ -155,22 +178,24 @@ namespace SinglePageArchitecture.ApplicationServices.Services
                        null
                     );
             }
-
-            var result = product.Value.Select(product => new GetAllProductDto()
+            else
             {
-                Id = product.Id,
-                Title = product.Title,
-                RecordDescription = product.RecordDescription,
-                UnitPrice = product.UnitPrice
-            }).ToList();
+                var result = product.Value.Select(product => new GetAllProductDto()
+                {
+                    Id = product.Id,
+                    Title = product.Title,
+                    RecordDescription = product.RecordDescription,
+                    UnitPrice = product.UnitPrice
+                }).ToList();
 
-            return new Response<List<GetAllProductDto>>
-                (
-                   true,
-                   HttpStatusCode.OK,
-                   ResponseMessages.SuccessfullOperation,
-                   result
-                );
+                return new Response<List<GetAllProductDto>>
+                    (
+                       true,
+                       HttpStatusCode.OK,
+                       ResponseMessages.SuccessfullOperation,
+                       result
+                    );
+            }
         }
         #endregion
 

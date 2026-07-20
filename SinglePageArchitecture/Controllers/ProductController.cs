@@ -6,7 +6,7 @@ namespace SinglePageArchitecture.Controllers
 {
     public class ProductController : Controller
     {
-        #region [- Private Fields() -]
+        #region [- Private Fields -]
         private readonly IProductApplicationService _productApplicationService;
         #endregion
 
@@ -32,7 +32,9 @@ namespace SinglePageArchitecture.Controllers
             {
                 return BadRequest(ModelState);
             }
+
             var result = await _productApplicationService.PostAsync(postProductDto);
+
             if (!result.IsSuccessful)
             {
                 return BadRequest(result.Message);
@@ -49,7 +51,9 @@ namespace SinglePageArchitecture.Controllers
             {
                 return BadRequest(ModelState);
             }
+
             var result = await _productApplicationService.PutAsync(putProductDto);
+
             if (!result.IsSuccessful)
             {
                 return BadRequest(result.Message);
@@ -63,6 +67,7 @@ namespace SinglePageArchitecture.Controllers
         public async Task<IActionResult> DeleteProduct(DeleteProductDto deleteProductDto)
         {
             var result = await _productApplicationService.DeleteAsync(deleteProductDto);
+
             if (!result.IsSuccessful)
             {
                 return NotFound();
